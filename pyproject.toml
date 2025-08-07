@@ -51,8 +51,8 @@ strict = true
 # that don't have complete type information.
 ignore_missing_imports = true
 
-# Tells Mypy to find packages in the src directory
-mypy_path = "src"
+# Configure mypy to work with src layout
+packages = ["src"]
 
 [project.optional-dependencies]
 dev = [
