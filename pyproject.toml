@@ -1,0 +1,73 @@
+[project]
+name = "solz"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mypy>=1.17.1",
+    "pygame-ce>=2.5.5",
+    "ruff>=0.12.7",
+]
+
+# -----------------------------------------------------
+# 🧹 Ruff Configuration (Linter and Formatter)
+# -----------------------------------------------------
+[tool.ruff]
+# Point to your source code directory
+src = ["src"]
+
+# Set the Python version to target.
+target-version = "py311" # Matches your "requires-python = >=3.11"
+
+[tool.ruff.lint]
+# A great starting set of rules.
+# E/W: standard pycodestyle errors/warnings
+# F: Pyflakes (detects unused imports, variables, etc.)
+# I: isort (sorts imports automatically)
+# B: flake8-bugbear (finds likely bugs and design problems)
+# C90: McCabe complexity checks (flags overly complex functions)
+select = ["E", "W", "F", "I", "B", "C90"]
+
+# You can ignore specific rules if they are too noisy.
+# For example, B008 complains about function calls as default arguments.
+# ignore = ["B008"]
+
+[tool.ruff.format]
+# Use single quotes for strings where possible.
+quote-style = "double"
+
+
+# -----------------------------------------------------
+# 🐛 Mypy Configuration (Static Type Checker)
+# -----------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+# This is the key! Enables all strict type checking options.
+strict = true
+
+# Pygame-CE has improved typing, but you may still need this.
+# It prevents Mypy from complaining about third-party libraries
+# that don't have complete type information.
+ignore_missing_imports = true
+
+# Tells Mypy to find packages in the src directory
+mypy_path = "src"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.1",
+    "poethepoet>=0.36.0",
+]
+
+[project.scripts]
+game = "main:main"
+
+[tool.poe.tasks]
+lint = "ruff check src --fix"
+format = "ruff format src"
+typecheck = "mypy src"
+test = "pytest"
+
+# You can easily chain tasks together
+check = ["lint", "typecheck", "test"]
