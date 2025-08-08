@@ -79,9 +79,15 @@ class TileMap:
                 render_pos = (tile_pos[0] - offset[0], tile_pos[1] - offset[1])
                 surface.blit(tile_image, render_pos)
 
-        for x in range(offset[0] // self.tile_size, (offset[0] + surface.get_width()) // self.tile_size + 1):
-            for y in range(offset[1] // self.tile_size, (offset[1] + surface.get_height()) // self.tile_size + 1):
-                loc  = str(x) + ";" + str(y)
+        for x in range(
+            offset[0] // self.tile_size,
+            (offset[0] + surface.get_width()) // self.tile_size + 1,
+        ):
+            for y in range(
+                offset[1] // self.tile_size,
+                (offset[1] + surface.get_height()) // self.tile_size + 1,
+            ):
+                loc = str(x) + ";" + str(y)
                 if loc in self.tilemap:
                     tile = self.tilemap[loc]
                     c_type = tile["type"]
@@ -92,6 +98,4 @@ class TileMap:
                         c_pos[0] * self.tile_size - offset[0],
                         c_pos[1] * self.tile_size - offset[1],
                     )
-                    surface.blit(
-                        tile_image, pixel_pos
-                    )
+                    surface.blit(tile_image, pixel_pos)
