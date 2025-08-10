@@ -1,5 +1,5 @@
 [project]
-name = "solz"
+name = "myfriendgolden"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -68,6 +68,7 @@ lint = "ruff check src --fix"
 format = "ruff format src"
 typecheck = "mypy src"
 test = "pytest"
+install = "uv pip install -e . --force-reinstall"
 
 # You can easily chain tasks together
 check = ["lint", "typecheck", "test"]

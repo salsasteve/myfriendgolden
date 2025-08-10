@@ -91,7 +91,7 @@ class TileMap:
                 if loc in self.tilemap:
                     tile = self.tilemap[loc]
                     c_type = tile["type"]
-                    c_variant = tile["variant"]
+                    c_variant = str(tile["variant"])
                     c_pos = tile["pos"]
                     tile_image = assets[c_type][c_variant]
                     pixel_pos = (

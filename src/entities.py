@@ -17,9 +17,9 @@ class PhysicalEntity:
         assets: dict[str, pygame.Surface],
     ) -> None:
         self.e_type = e_type
-        self.pos = [float(pos[0]), float(pos[1])]  # Use floats for smoother movement
+        self.pos = [float(pos[0]), float(pos[1])]
         self.size = size
-        self.velocity = [0.0, 0.0]  # Use floats
+        self.velocity = [0.0, 0.0]
         self.collisions = {"up": False, "down": False, "left": False, "right": False}
 
         self.action = ""
@@ -126,7 +126,7 @@ class Player(PhysicalEntity):
         self,
         pos: tuple[int, int],
         size: tuple[int, int],
-        assets: dict[str, pygame.Surface],
+        assets: dict[str, Animation],
     ) -> None:
         super().__init__("player", pos, size, assets)
         self.set_action("idle")
@@ -135,6 +135,7 @@ class Player(PhysicalEntity):
     def update(self, tilemap: TileMap, movement: tuple[int, int] = (0, 0)) -> None:
         """Updates the player's state for one frame."""
         super().update(tilemap, movement)
+        self.air_time += 1
         if self.collisions["down"]:
             self.air_time = 0
 

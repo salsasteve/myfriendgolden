@@ -21,6 +21,32 @@ wheels = [
 ]
 
 [[package]]
+name = "myfriendgolden"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "mypy" },
+    { name = "pygame-ce" },
+    { name = "ruff" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "poethepoet" },
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mypy", specifier = ">=1.17.1" },
+    { name = "poethepoet", marker = "extra == 'dev'", specifier = ">=0.36.0" },
+    { name = "pygame-ce", specifier = ">=2.5.5" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.4.1" },
+    { name = "ruff", specifier = ">=0.12.8" },
+]
+provides-extras = ["dev"]
+
+[[package]]
 name = "mypy"
 version = "1.17.1"
 source = { registry = "https://pypi.org/simple" }
@@ -242,32 +268,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f6/dc/a2873b7c5001c62f46266685863bee2888caf469d1edac84bf3242074be2/ruff-0.12.8-py3-none-win_amd64.whl", hash = "sha256:7209531f1a1fcfbe8e46bcd7ab30e2f43604d8ba1c49029bb420b103d0b5f76e", size = 12740482, upload-time = "2025-08-07T19:05:40.391Z" },
     { url = "https://files.pythonhosted.org/packages/cb/5c/799a1efb8b5abab56e8a9f2a0b72d12bd64bb55815e9476c7d0a2887d2f7/ruff-0.12.8-py3-none-win_arm64.whl", hash = "sha256:c90e1a334683ce41b0e7a04f41790c429bf5073b62c1ae701c9dc5b3d14f0749", size = 11884718, upload-time = "2025-08-07T19:05:42.866Z" },
 ]
-
-[[package]]
-name = "solz"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "mypy" },
-    { name = "pygame-ce" },
-    { name = "ruff" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "poethepoet" },
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "mypy", specifier = ">=1.17.1" },
-    { name = "poethepoet", marker = "extra == 'dev'", specifier = ">=0.36.0" },
-    { name = "pygame-ce", specifier = ">=2.5.5" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.4.1" },
-    { name = "ruff", specifier = ">=0.12.8" },
-]
-provides-extras = ["dev"]
 
 [[package]]
 name = "typing-extensions"
